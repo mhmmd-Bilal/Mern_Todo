@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f4f5f7;
+  color: #1f2328;
+}
+
+.container {
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h1 { margin: 0; font-size: 28px; }
+
+.btn {
+  border: 1px solid #d0d7de;
+  background: #fff;
+  color: inherit;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn:hover { background: #f0f1f3; }
+.btn:focus-visible, .field:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+.btn-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+.btn-primary:hover { background: #4338ca; }
+.btn-danger { color: #cf222e; }
+.btn-danger:hover { background: #ffebe9; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+.card h2 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0 0 14px; color: #57606a; white-space: pre-wrap; }
+.actions { display: flex; gap: 8px; }
+
+.empty { text-align: center; color: #57606a; padding: 40px 0; }
+
+.form { display: flex; flex-direction: column; gap: 12px; }
+.field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+textarea.field { min-height: 120px; resize: vertical; }
+
+.checkbox { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; user-select: none; }
+.checkbox input { width: 18px; height: 18px; accent-color: #4f46e5; cursor: pointer; }
