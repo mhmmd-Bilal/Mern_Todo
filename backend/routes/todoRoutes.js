@@ -10,7 +10,7 @@ import {
   deleteTodo,
 } from "../controllers/todoController.js";
 
-// http://localhost:4000/api/todosq
+// http://localhost:4000/api/todos
 routes.get("/", getTodos);
 
 // http://localhost:4000/api/todos/create
