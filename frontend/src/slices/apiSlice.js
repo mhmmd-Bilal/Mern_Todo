@@ -27,8 +27,8 @@ export const apiSlice = createApi({
 
   // tagTypes = labels for cached data. Example: a "get todos" query PROVIDES the tag "Todo",
   // a "create todo" mutation INVALIDATES it, and RTK Query refetches the list automatically.
-  // Empty for now; add names like ["Todo"] when you need them.
-  tagTypes: [],
+  // "Todo" is used in todoApiSlice.js.
+  tagTypes: ["Todo"],
 
   // endpoints = the list of API calls. Empty {} for now, on purpose.
   // Each feature adds its own calls later from its own file using apiSlice.injectEndpoints().
