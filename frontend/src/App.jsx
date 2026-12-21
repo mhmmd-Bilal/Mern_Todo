@@ -2,6 +2,8 @@ import HomePage from "./pages/HomePage";
 import { Routes,Route } from "react-router-dom";
 import CreateTodo from './pages/CreateTodo'
 import UpdateTodo from './pages/UpdateTodo'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
 
 function App() {
 
@@ -15,6 +17,10 @@ function App() {
       <Route path="/create" element={<CreateTodo/>}/>
 
       <Route path="/update/:id" element={<UpdateTodo/>}/>
+
+      <Route path="/login" element={<LoginPage/>}/>
+
+      <Route path="/register" element={<RegisterPage/>}/>
 
     </Routes>
 
