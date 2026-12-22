@@ -7,10 +7,29 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 // The ready-made hooks from our todo API file.
 import { useGetTodosQuery, useDeleteTodoMutation } from "../slices/todoApiSlice";
+import { useDispatch } from "react-redux";
+import { useLogoutMutation } from "../slices/userApiSlice";
+import { logout } from "../slices/authSlice";
+import { apiSlice } from "../slices/apiSlice";
 
 function HomePage() {
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [logoutApi] = useLogoutMutation();
+
+  // Clear the cookie on the server, forget the user, and wipe cached todos
+  // so the next person who logs in doesn't see this user's list.
+  const logoutHandler = async () => {
+    try {
+      await logoutApi().unwrap();
+    } catch (error) {
+      console.log(error);
+    }
+    dispatch(logout());
+    dispatch(apiSlice.util.resetApiState());
+    navigate("/login");
+  };
 
   // useGetTodosQuery() runs AUTOMATICALLY when the page opens.
   // It asks the backend for all todos (GET /api/todos).
@@ -43,9 +62,14 @@ function HomePage() {
     <div className="container">
       <div className="header">
         <h1>Todos</h1>
-        <button className="btn btn-primary" onClick={() => navigate("/create")}>
-          + Create Todo
-        </button>
+        <div className="actions">
+          <button className="btn btn-primary" onClick={() => navigate("/create")}>
+            + Create Todo
+          </button>
+          <button className="btn" onClick={logoutHandler}>
+            Logout
+          </button>
+        </div>
       </div>
 
       {/* todos?.length -> the "?." means: if todos is still undefined (loading), don't crash. */}

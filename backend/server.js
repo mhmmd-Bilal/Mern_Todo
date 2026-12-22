@@ -4,6 +4,7 @@ import TodoRoutes from "./routes/todoRoutes.js"
 import cors from "cors"
 import userRoutes from "./routes/userRoutes.js";
 import cookieParser from "cookie-parser";
+import { notFound, errorHandler } from "./middlewares/errorMiddleware.js";
 
 const app = express();
 
@@ -23,5 +24,9 @@ app.use(cookieParser())
 app.use("/api/todos",TodoRoutes)
 
 app.use("/api/users",userRoutes)
+
+// Error middlewares must come AFTER all routes.
+app.use(notFound)
+app.use(errorHandler)
 
 app.listen(port, () => console.log("server started"));

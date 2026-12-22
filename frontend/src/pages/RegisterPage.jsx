@@ -1,14 +1,25 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useRegisterMutation } from "../slices/userApiSlice";
 
 function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const submitHandler = (e) => {
+  const navigate = useNavigate();
+  const [register, { isLoading }] = useRegisterMutation();
+
+  const submitHandler = async (e) => {
     e.preventDefault();
-    // TODO: call register mutation once the users API slice exists
+    try {
+      await register({ name, email, password }).unwrap();
+      // Account created -> send the user to log in.
+      navigate("/login");
+    } catch (err) {
+      setError(err?.data?.message || "Register failed");
+    }
   };
 
   return (
@@ -18,6 +29,8 @@ function RegisterPage() {
       </div>
 
       <form className="form card" onSubmit={submitHandler}>
+        {error && <p style={{ color: "red" }}>{error}</p>}
+
         <input
           className="field"
           type="text"
@@ -48,7 +61,7 @@ function RegisterPage() {
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <button className="btn btn-primary" type="submit">
+        <button className="btn btn-primary" type="submit" disabled={isLoading}>
           Register
         </button>
 

@@ -1,13 +1,31 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { useLoginMutation } from "../slices/userApiSlice";
+import { setCredentials } from "../slices/authSlice";
 
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const submitHandler = (e) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  // isLoading = true while the request is on its way (used to disable the button).
+  const [login, { isLoading }] = useLoginMutation();
+
+  const submitHandler = async (e) => {
     e.preventDefault();
-    // TODO: call login mutation once the users API slice exists
+    try {
+      const res = await login({ email, password }).unwrap();
+      // Remember the user in Redux + localStorage, then go to the todo list.
+      dispatch(setCredentials(res.data));
+      navigate("/");
+    } catch (err) {
+      // err.data.message = the message our backend errorHandler sent.
+      setError(err?.data?.message || "Login failed");
+    }
   };
 
   return (
@@ -17,6 +35,8 @@ function LoginPage() {
       </div>
 
       <form className="form card" onSubmit={submitHandler}>
+        {error && <p style={{ color: "red" }}>{error}</p>}
+
         <input
           className="field"
           type="email"
@@ -37,7 +57,7 @@ function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <button className="btn btn-primary" type="submit">
+        <button className="btn btn-primary" type="submit" disabled={isLoading}>
           Login
         </button>
 
